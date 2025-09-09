@@ -1,0 +1,25 @@
+.p-3 {
+  padding: 1rem;
+}
+
+.title-cell {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:host ::ng-deep .p-table thead th {
+  white-space: nowrap;
+}
+
+:host ::ng-deep .p-table tbody td {
+  vertical-align: middle;
+}
+
+:host ::ng-deep .p-dialog .p-dialog-content {
+  padding-top: 0.5rem;
+}
+
+

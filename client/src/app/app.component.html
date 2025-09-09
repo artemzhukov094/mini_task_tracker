@@ -1,0 +1,45 @@
+<div class="p-3">
+  <div class="flex align-items-center gap-2 mb-3">
+    <button pButton icon="pi pi-refresh" label="Обновить" (click)="refresh()"></button>
+    <button pButton icon="pi pi-plus" label="Добавить" (click)="showAddDialog=true"></button>
+  </div>
+
+  <p-table [value]="tasks" [loading]="loading" dataKey="id" [paginator]="false">
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width: 240px">ID Задачи</th>
+        <th>Название</th>
+        <th style="width: 140px">Статус</th>
+        <th style="width: 120px">Действия</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-task>
+      <tr>
+        <td><code>{{ task.id }}</code></td>
+        <td><span class="title-cell">{{ task.title }}</span></td>
+        <td>
+          <p-checkbox [binary]="true" [ngModel]="task.completed" (onChange)="toggleCompleted(task)"></p-checkbox>
+        </td>
+        <td>
+          <button pButton icon="pi pi-trash" severity="danger" (click)="deleteTask(task)" class="p-button-rounded p-button-text"></button>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="4" class="text-center">Нет задач</td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <p-dialog [(visible)]="showAddDialog" [modal]="true" [dismissableMask]="true" header="Добавление задачи" [style]="{width:'28rem'}">
+    <div class="flex flex-column gap-3">
+      <input pInputText type="text" placeholder="Название" [(ngModel)]="newTaskTitle" (keyup.enter)="createTask()" />
+      <div class="flex justify-content-end gap-2">
+        <button pButton label="Отмена" (click)="showAddDialog=false"></button>
+        <button pButton label="Создать" icon="pi pi-check" (click)="createTask()" [disabled]="!newTaskTitle?.trim()"></button>
+      </div>
+    </div>
+  </p-dialog>
+  </div>
+
